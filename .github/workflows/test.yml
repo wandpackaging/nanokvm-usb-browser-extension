@@ -21,25 +21,25 @@ jobs:
         uses: pnpm/action-setup@v6
         with:
           version: latest
-          package_json_file: NanoKVM-USB/desktop/package.json
+          package_json_file: NanoKVM-USB/package.json
 
       - name: Setup node.js
         uses: actions/setup-node@v7
         with:
           node-version: latest
           cache: "pnpm"
-          cache-dependency-path: NanoKVM-USB/desktop/pnpm-lock.yaml
+          cache-dependency-path: NanoKVM-USB/pnpm-lock.yaml
 
       - name: Build
         run: |
-          cd "NanoKVM-USB/browser/"
+          cd "NanoKVM-USB/"
           pnpm install || true
           pnpm approve-builds esbuild
           pnpm build
 
       - name: Pack extension
         run: |
-          cp -r NanoKVM-USB/browser/dist/* ./
+          cp -r NanoKVM-USB/apps/browser/dist/* ./
           zip --recurse-paths nanokvm-usb-browser-extension.zip --exclude "NanoKVM-USB/*" -- *
 
       - name: Upload binary
