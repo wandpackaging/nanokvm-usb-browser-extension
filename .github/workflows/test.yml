@@ -20,7 +20,6 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: latest
           package_json_file: NanoKVM-USB/package.json
 
       - name: Setup node.js
